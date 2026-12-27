@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312c38" />
+      <stop offset="100%" stop-color="#c58940" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)" />
+  <circle cx="520" cy="80" r="110" fill="rgba(255,255,255,0.08)" />
+  <circle cx="110" cy="300" r="140" fill="rgba(0,0,0,0.12)" />
+  <text x="50%" y="52%" text-anchor="middle" fill="#fffaf3" font-family="Georgia, serif" font-size="30" font-weight="bold">Full Moon Drums</text>
+  <text x="50%" y="62%" text-anchor="middle" fill="rgba(255,250,243,0.8)" font-family="sans-serif" font-size="14">Replace with your .webp or .jpg photo</text>
+</svg>
