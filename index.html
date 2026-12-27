@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeritageVault — Digital Preservation of Cultural Heritage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">&#9670;</span>
+        <span>HeritageVault</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#archive">Archive</a>
+        <a href="#voices">Voices</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="bookmarkFilterBtn" title="View Saved Bookmarks" aria-label="View Saved Bookmarks">
+          &#9733; <span class="badge" id="bookmarkCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+          &#9790;
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <p class="eyebrow">Digital Preservation of Cultural Heritage</p>
+      <h1>Preserving Our Living Heritage</h1>
+      <p class="hero-subtitle">
+        Explore traditional crafts, folklore, seasonal festivals, and historic landmarks
+        curated through interactive storytelling for future generations.
+      </p>
+      <div class="hero-buttons">
+        <a href="#archive" class="btn btn-primary">Explore the Archive</a>
+        <a href="#timeline" class="btn btn-outline">View Timeline</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Timeline -->
+  <section id="timeline" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Historical Timeline</h2>
+        <p>Select an era to uncover pivotal moments, crafts, and traditions.</p>
+      </div>
+      <div class="timeline-tabs" id="timelineTabs"></div>
+      <div class="timeline-panel" id="timelinePanel"></div>
+    </div>
+  </section>
+
+  <!-- Heritage Archive (Search + Filter + Cards) -->
+  <section id="archive" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Cultural Archive</h2>
+        <p>Filter by category, search stories, and bookmark favorites locally.</p>
+      </div>
+
+      <div class="archive-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search crafts, folklore, festivals, or places..."
+          aria-label="Search archive"
+        />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="All">All</button>
+          <button class="pill" data-category="Traditional Crafts">Traditional Crafts</button>
+          <button class="pill" data-category="Folklore">Folklore</button>
+          <button class="pill" data-category="Festivals">Festivals</button>
+          <button class="pill" data-category="Historic Places">Historic Places</button>
+          <button class="pill" data-category="Saved">&#9733; Saved</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Voices of the Community -->
+  <section id="voices" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Voices of the Community</h2>
+        <p>Proverbs and oral histories passed down through generations.</p>
+      </div>
+      <div class="voice-card" id="voiceCard">
+        <blockquote id="voiceQuote"></blockquote>
+        <p class="voice-author" id="voiceAuthor"></p>
+        <div class="voice-controls">
+          <button class="btn btn-outline btn-sm" id="prevVoice">&larr; Previous</button>
+          <span id="voiceIndex">1 / 3</span>
+          <button class="btn btn-outline btn-sm" id="nextVoice">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mini Cultural Quiz -->
+  <section id="quiz" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Cultural Heritage Quiz</h2>
+        <p>Test your knowledge with 5 quick questions from the archive.</p>
+      </div>
+      <div class="quiz-box" id="quizBox"></div>
+    </div>
+  </section>
+
+  <!-- Contribute a Story Form -->
+  <section id="contribute" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contribute a Story</h2>
+        <p>Help preserve a local tradition, craft technique, or family legend.</p>
+      </div>
+      <form class="contribute-form" id="contributeForm">
+        <div class="form-row">
+          <label>
+            Your Name
+            <input type="text" id="contribName" required placeholder="e.g., Amaya Perera" />
+          </label>
+          <label>
+            Category
+            <select id="contribCategory" required>
+              <option value="Traditional Crafts">Traditional Crafts</option>
+              <option value="Folklore">Folklore</option>
+              <option value="Festivals">Festivals</option>
+              <option value="Historic Places">Historic Places</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Title of Tradition / Place
+          <input type="text" id="contribTitle" required placeholder="e.g., Traditional Clay Pottery of the Valley" />
+        </label>
+        <label>
+          Story & Cultural Significance
+          <textarea id="contribStory" rows="4" required placeholder="Share its origin, history, and why it matters today..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Submit Story</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>HeritageVault</h3>
+        <p>An open educational model for the digital preservation of cultural heritage.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#archive">Archive</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#contribute">Contribute</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detailModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <span class="tag" id="modalCategory"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p id="modalDescription"></p>
+        <div class="audio-player">
+          <span class="audio-label">Audio Narration:</span>
+          <audio controls id="modalAudio">
+            <source src="" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+          <p class="audio-note" id="audioNote">Add an .mp3 clip in assets/audio/ to enable playback.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modalBookmarkBtn">Save to Bookmarks</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
